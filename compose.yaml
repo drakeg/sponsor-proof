@@ -1,0 +1,13 @@
+services:
+  web:
+    build: .
+    ports:
+      - "${SPONSOR_PORT:-8099}:8000"
+    environment:
+      DJANGO_SECRET_KEY: "${DJANGO_SECRET_KEY:?Set a strong random secret}"
+      ALLOWED_HOSTS: "${ALLOWED_HOSTS:-localhost,127.0.0.1}"
+      DB_PATH: /data/db.sqlite3
+    volumes:
+      - sponsor-data:/data
+volumes:
+  sponsor-data:
