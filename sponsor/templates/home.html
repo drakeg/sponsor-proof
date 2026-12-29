@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block content %}<h1>{{ installation.name|default:"Sponsor Proof" }}</h1><p>Welcome, {{ user.username }}.</p>{% if user.is_staff %}<a href="/admin/">Administration</a>{% endif %}<form method="post" action="/logout/">{% csrf_token %}<button>Sign out</button></form>{% endblock %}
