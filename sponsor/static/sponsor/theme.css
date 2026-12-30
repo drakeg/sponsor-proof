@@ -1,0 +1,2 @@
+:root { --primary:#174c55; --secondary:#123941; --accent:#fff; --header-bg:#174c55; --header-color:#fff; --header-branding-color:#fff; --link-fg:#174c55; --button-bg:#174c55; --default-button-bg:#123941; }
+:focus-visible { outline:3px solid #d28a24; outline-offset:2px; }

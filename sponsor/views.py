@@ -1,4 +1,5 @@
 from django.contrib.auth import login
+from django.conf import settings
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.models import User
 from django.db import transaction, OperationalError
@@ -16,6 +17,8 @@ def home(request):
 def setup(request):
     if User.objects.exists() or Installation.objects.filter(pk=1,claimed=True).exists():
         return redirect("login")
+    if not settings.TRUSTED_SETUP:
+        return HttpResponse("Initial setup requires private installation access.", status=403)
     form = UserCreationForm(request.POST or None)
     if request.method == "POST" and form.is_valid():
         try:
