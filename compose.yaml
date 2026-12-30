@@ -7,6 +7,7 @@ services:
       DJANGO_SECRET_KEY: "${DJANGO_SECRET_KEY:?Set a strong random secret}"
       ALLOWED_HOSTS: "${ALLOWED_HOSTS:-localhost,127.0.0.1}"
       DB_PATH: /data/db.sqlite3
+      TRUSTED_SETUP: "${TRUSTED_SETUP:-0}"
     volumes:
       - sponsor-data:/data
 volumes:

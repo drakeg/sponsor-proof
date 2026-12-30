@@ -9,3 +9,4 @@ jobs:
       - uses: actions/checkout@v4
       - run: docker build -t sponsor-proof .
       - run: docker run --rm -e DJANGO_SECRET_KEY=ci-only-test-key sponsor-proof python manage.py test
+      - run: python3 scripts/badges.py --mode check
